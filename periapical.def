@@ -1,0 +1,10 @@
+Bootstrap: docker
+From: python:3.12-slim
+
+%environment
+    export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MPLBACKEND=Agg
+
+%post
+    apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
+    pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0 torchvision==0.26.0
+    pip install --no-cache-dir ultralytics==8.4.250 huggingface_hub==2.8.0 openai==3.74.1 opencv-python-headless pandas

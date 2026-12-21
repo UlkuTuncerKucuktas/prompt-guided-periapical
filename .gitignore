@@ -1,0 +1,9 @@
+data/
+runs/
+review/
+results/
+logs/
+*.pt
+*.sif
+prompts.csv
+*.out
